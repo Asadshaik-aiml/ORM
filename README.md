@@ -25,12 +25,32 @@ Enter the code for admin.py and models.py
 Execute Django admin and create details for 10 books
 
 ## PROGRAM
+```
+admin.py
+from django.contrib import admin
+from .models import Student,StudentAdmin
+admin.site.register(Student,StudentAdmin)
 
-
+models.py
+from django.db import models
+from django.contrib import admin
+class Student(models.Model):
+    Sno=models.IntegerField(primary_key=True)
+    Name=models.CharField(max_length=10)
+    Phone_No=models.IntegerField()
+    Address=models.TextField()
+    Depart=models.CharField(max_length=10)
+    Ref_no=models.IntegerField()
+    
+    
+class StudentAdmin(admin.ModelAdmin):
+    list_display=["Sno","Name","Phone_No","Address","Depart","Ref_no"]
+```
 
 ## OUTPUT
 
 Include the screenshot of your admin page.
+<img width="1321" height="691" alt="image_e45da94b" src="https://github.com/user-attachments/assets/1bd47c3d-5191-4266-bcf7-0d23360c385a" />
 
 
 ## RESULT
